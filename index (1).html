@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Технология, 6 класс — Технологии сборки изделий из тонколистового металла и проволоки (02.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 4vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #86efac;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary-dark);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Interactive SVG & Step controls */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 260px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .seq-pool, .seq-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .seq-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seq-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .seq-selected-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .safety-card {
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .safety-card strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Технология</span>
+        <span class="badge">6 класс</span>
+        <span class="badge">Дата урока: 02.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Технологии сборки изделий из тонколистового металла и проволоки</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: изучите виды соединений, разберите технологические схемы, выполните практикум и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Ментальная карта и виды соединений</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Ментальная карта</span>
+        <small>Виды соединений (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Технология сборки</span>
+        <small>Фальц, клёпка и ТБ (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум</span>
+        <small>3 тренажёра (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>Что такое сборка изделия?</h2>
+        <p><strong>Сборка</strong> — это заключительный этап изготовления изделия, на котором отдельные детали соединяют между собой в готовый механизм или конструкцию согласно чертежу.</p>
+        <p>Детали из <strong>тонколистового металла</strong> (толщиной до 2 мм: жесть, кровельная сталь, алюминий, латунь) и <strong>проволоки</strong> соединяют разными способами. Все соединения делятся на две большие группы: <strong>разъёмные</strong> и <strong>неразъёмные</strong>.</p>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на ветви ниже, чтобы открыть подробную информацию о каждом направлении.
+        </div>
+
+        <!-- SVG Mind Map Overview -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="Схема классификации соединений">
+            <rect x="245" y="12" width="270" height="48" rx="12" fill="#1d4ed8"/>
+            <text x="380" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">СБОРКА МЕТАЛЛА</text>
+            <text x="380" y="51" text-anchor="middle" fill="#dbeafe" font-size="12">и изделий из проволоки</text>
+
+            <line x1="310" y1="60" x2="150" y2="98" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="380" y1="60" x2="380" y2="98" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="450" y1="60" x2="610" y2="98" stroke="#64748b" stroke-width="2.5"/>
+
+            <rect x="30" y="98" width="240" height="42" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="150" y="124" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Разъёмные соединения</text>
+
+            <rect x="285" y="98" width="190" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="380" y="124" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Соединения проволоки</text>
+
+            <rect x="490" y="98" width="240" height="42" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="610" y="124" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Неразъёмные соединения</text>
+
+            <text x="150" y="165" text-anchor="middle" fill="#334155" font-size="12">• Болтовые</text>
+            <text x="150" y="185" text-anchor="middle" fill="#334155" font-size="12">• Винтовые и шпилечные</text>
+
+            <text x="380" y="165" text-anchor="middle" fill="#334155" font-size="12">• Петельками (звенья)</text>
+            <text x="380" y="185" text-anchor="middle" fill="#334155" font-size="12">• Скруткой и бандажом</text>
+
+            <text x="610" y="165" text-anchor="middle" fill="#334155" font-size="12">• Фальцевые швы</text>
+            <text x="610" y="185" text-anchor="middle" fill="#334155" font-size="12">• Заклёпочные</text>
+            <text x="610" y="205" text-anchor="middle" fill="#334155" font-size="12">• Пайка и сварка</text>
+          </svg>
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Разъёмные соединения</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Фальцевые соединения</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Заклёпочные соединения</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Пайка и сварка</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Соединения проволоки</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Проволока + лист</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>Сравнение разъёмных и неразъёмных соединений</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Признак</th>
+                <th>Разъёмные соединения</th>
+                <th>Неразъёмные соединения</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Возможность разборки</strong></td>
+                <td>Можно многократно разбирать и собирать без повреждения деталей</td>
+                <td>Разобрать невозможно без разрушения шва, заклёпки или самих деталей</td>
+              </tr>
+              <tr>
+                <td><strong>Примеры</strong></td>
+                <td>Болтовое, винтовое, шпилечное, шплинтовое</td>
+                <td>Фальцевый шов, клёпка, пайка, сварка, склеивание</td>
+              </tr>
+              <tr>
+                <td><strong>Где применяются</strong></td>
+                <td>Корпуса приборов, металлический конструктор, съёмные крышки</td>
+                <td>Вёдра, совки, водосточные трубы, мосты, корпуса самолётов</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Технология сборки &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Технология выполнения фальцевого шва</h2>
+        <p><strong>Фальцевый шов (фальц)</strong> — это неразъёмное соединение кромок деталей из тонколистового металла (толщиной до 0,8–1,0 мм) путём их загибания и плотного обжатия.</p>
+        <p>Для сгибания тонкого металла используют <strong>деревянную или резиновую киянку</strong> и металлическую оправку (уголок, брусок). Стальной молоток оставляет вмятины и может порвать лист!</p>
+
+        <div class="step-controls" id="falzButtons">
+          <button class="step-chip active" onclick="setFalzStep(0, this)">Шаг 1: Разметка кромок</button>
+          <button class="step-chip" onclick="setFalzStep(1, this)">Шаг 2: Отгиб под 90&deg;</button>
+          <button class="step-chip" onclick="setFalzStep(2, this)">Шаг 3: Зацепление</button>
+          <button class="step-chip" onclick="setFalzStep(3, this)">Шаг 4: Уплотнение шва</button>
+        </div>
+
+        <div class="svg-stage" id="falzSvgContainer"></div>
+        <p id="falzStepDesc" class="callout-info"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Заклёпочное соединение и специнструмент</h2>
+        <p><strong>Клёпка</strong> применяется, когда нужно прочно соединить два или более металлических листа (обычно толще 0,8–1 мм) с помощью <strong>заклёпки</strong> — металлического стержня с закладной головкой.</p>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 740 230" width="740" height="230" role="img" aria-label="Схема заклёпочного соединения и инструментов">
+            <!-- Листы металла -->
+            <rect x="60" y="95" width="240" height="24" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+            <rect x="60" y="119" width="240" height="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+            <text x="115" y="111" font-size="12" font-weight="bold" fill="#0f172a">Лист 1</text>
+            <text x="115" y="135" font-size="12" font-weight="bold" fill="#0f172a">Лист 2</text>
+
+            <!-- Заклёпка -->
+            <path d="M 205 95 A 20 16 0 0 1 245 95 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <rect x="216" y="95" width="18" height="48" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+            <path d="M 205 143 A 20 16 0 0 0 245 143 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+
+            <!-- Выноски -->
+            <line x1="225" y1="80" x2="340" y2="42" stroke="#1e3a8a" stroke-width="1.5"/>
+            <text x="348" y="46" font-size="13" font-weight="bold" fill="#1e3a8a">Замыкающая головка (формируется обжимкой)</text>
+
+            <line x1="234" y1="118" x2="340" y2="118" stroke="#1e3a8a" stroke-width="1.5"/>
+            <text x="348" y="122" font-size="13" font-weight="bold" fill="#1e3a8a">Стержень заклёпки (входит в отверстие)</text>
+
+            <line x1="225" y1="158" x2="340" y2="190" stroke="#1e3a8a" stroke-width="1.5"/>
+            <text x="348" y="194" font-size="13" font-weight="bold" fill="#1e3a8a">Закладная головка (опирается на поддержку)</text>
+          </svg>
+        </div>
+
+        <h3>Три специальных инструмента для ручной клёпки:</h3>
+        <ul>
+          <li><strong>Поддержка</strong> — стальной упор с лункой под форму закладной головки, чтобы она не сплющилась при ударах.</li>
+          <li><strong>Натяжка</strong> — стержень с глухим отверстием для плотного осаживания (прижатия) склёпываемых листов друг к другу.</li>
+          <li><strong>Обжимка</strong> — инструмент с полусферическим углублением для придания замыкающей головке аккуратной полукруглой формы.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>3. Правила техники безопасности при сборочных работах</h2>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <strong>1. Защита рук (перчатки)</strong>
+            Края тонколистового металла и концы проволоки очень острые. Выполняйте правку, гибку и сборку в рабочих перчатках.
+          </div>
+          <div class="safety-card">
+            <strong>2. Защитные очки</strong>
+            При сверлении отверстий под заклёпки и при расклёпывании обязательно надевайте защитные очки.
+          </div>
+          <div class="safety-card">
+            <strong>3. Исправный инструмент</strong>
+            Боёк молотка и киянки должен быть прочно насажен на рукоятку без трещин и заусенцев.
+          </div>
+          <div class="safety-card">
+            <strong>4. Зачистка заусенцев</strong>
+            Не проверяйте гладкость кромки или отверстия пальцами — заусенцы снимают напильником или зенковкой.
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1 -->
+      <div class="card">
+        <h2>Тренажёр 1. Классификация соединений</h2>
+        <p>Определите для каждого изделия или узла, к какому типу относится его соединение: <strong>разъёмному</strong> или <strong>неразъёмному</strong>.</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить распределение</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="card">
+        <h2>Тренажёр 2. Технологическая цепочка клёпки</h2>
+        <p>Нажимайте на операции в правильном порядке — от разметки до завершения клёпки:</p>
+        <div class="seq-pool" id="seqPool"></div>
+        <h3>Выбранная последовательность:</h3>
+        <div class="seq-result" id="seqResult">
+          <p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного шага. Нажмите на первую операцию выше.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-primary" onclick="checkSeqTask()">Проверить порядок</button>
+          <button class="btn btn-secondary" onclick="resetSeqTask()">Сбросить и начать заново</button>
+        </div>
+        <div class="feedback-box" id="seqFeedback"></div>
+      </div>
+
+      <!-- Practice 3 -->
+      <div class="card">
+        <h2>Тренажёр 3. Расчёт параметров заклёпочного соединения</h2>
+        <p><strong>Задача технолога:</strong> необходимо склепать два стальных листа толщиной по <strong>1,5 мм</strong> каждый. Диаметр стержня заклёпки составляет <strong>d = 4 мм</strong>. Подберите правильные параметры для работы:</p>
+
+        <div class="callout">
+          <strong>Справочные формулы:</strong><br>
+          1) Диаметр сверла: <code>d_св = d + 0,1...0,2 мм</code><br>
+          2) Выступающая часть стержня под полукруглую головку: <code>h = 1,5 &times; d</code><br>
+          3) Общая длина стержня заклёпки: <code>L = s1 + s2 + h</code>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calcDrill">1. Диаметр сверла (мм):</label>
+            <select id="calcDrill">
+              <option value="">-- Выберите значение --</option>
+              <option value="3.8">3,8 мм</option>
+              <option value="4.0">4,0 мм</option>
+              <option value="4.2">4,2 мм</option>
+              <option value="5.0">5,0 мм</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcStickout">2. Выступающая часть h (мм):</label>
+            <select id="calcStickout">
+              <option value="">-- Выберите значение --</option>
+              <option value="3">3 мм</option>
+              <option value="4">4 мм</option>
+              <option value="6">6 мм</option>
+              <option value="8">8 мм</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcLength">3. Полная длина стержня L (мм):</label>
+            <select id="calcLength">
+              <option value="">-- Выберите значение --</option>
+              <option value="7">7 мм</option>
+              <option value="9">9 мм</option>
+              <option value="11">11 мм</option>
+              <option value="12">12 мм</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkCalcTask()">Проверить расчёт</button>
+        <div class="feedback-box" id="calcFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить знания и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Иванов Артём">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="6 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Технология &bull; <span id="resClass">6 класс</span></p>
+          <p><strong>Тема урока:</strong> Технологии сборки изделий из тонколистового металла и проволоки</p>
+          <p><strong>Дата проведения урока:</strong> 02.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage management
+    const stageTitles = {
+      1: "Этап 1 из 4: Ментальная карта и виды соединений",
+      2: "Этап 2 из 4: Технология сборки и техника безопасности",
+      3: "Этап 3 из 4: Интерактивный практикум (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый тест и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mind map data
+    const mindNodesData = [
+      {
+        title: "1. Разъёмные соединения (болтовые и винтовые)",
+        body: "<p>Позволяют многократно собирать и разбирать изделие без повреждения деталей.</p><ul><li><strong>Болтовое соединение:</strong> детали скрепляются болтом, гайкой и шайбой (шайба защищает тонкий металл от продавливания).</li><li><strong>Винтовое соединение:</strong> винт вкручивается в резьбовое отверстие одной из деталей.</li></ul>"
+      },
+      {
+        title: "2. Фальцевые соединения (фальцевый шов)",
+        body: "<p><strong>Фальц</strong> — неразъёмный замок из отогнутых и плотно прижатых кромок тонкого листа (жести).</p><ul><li><strong>Одинарный фальц:</strong> кромки загнуты в один замок (коробочки, баночки, декоративные изделия).</li><li><strong>Двойной фальц:</strong> шов дополнительно подгибается ещё раз для герметичности (кровля крыш, вёдра, водостоки).</li></ul>"
+      },
+      {
+        title: "3. Заклёпочные соединения (клёпка)",
+        body: "<p><strong>Клёпка</strong> — неразъёмное соединение листов с помощью металлических заклёпок.</p><ul><li>Применяется там, где детали испытывают вибрацию или нагрев (авиация, мосты, ручки посуды).</li><li>В современных мастерских также используют <strong>вытяжные (тяговые) заклёпки</strong> и заклёпочник.</li></ul>"
+      },
+      {
+        title: "4. Пайка и сварка (термическая сборка)",
+        body: "<p>Неразъёмные соединения, выполняемые при нагреве:</p><ul><li><strong>Пайка:</strong> детали соединяют расплавленным припоем (например, оловянно-свинцовым) с помощью паяльника, при этом сами детали не расплавляются.</li><li><strong>Сварка:</strong> кромки деталей расплавляются (например, точечная контактная сварка кузова автомобиля).</li></ul>"
+      },
+      {
+        title: "5. Соединения деталей из проволоки",
+        body: "<p>Проволоку соединяют без дополнительного крепежа:</p><ul><li><strong>Петельное (крючковое) соединение:</strong> концы изгибают круглогубцами в петли — получается подвижное звено цепочки или головоломки.</li><li><strong>Скрутка:</strong> два конца проволоки скручивают плоскогубцами друг с другом (простая или бандажная скрутка).</li></ul>"
+      },
+      {
+        title: "6. Соединение проволоки с листовым металлом",
+        body: "<p>Используется при изготовлении дужки ведра, ручки совка или каркасов:</p><ul><li>В листе сверлят отверстие, продевают конец проволоки и загибают его петлёй или расклёпывают конец в виде головки.</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('.mm-node').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Falz interactive steps
+    const falzSteps = [
+      {
+        desc: "<strong>Шаг 1. Разметка припусков:</strong> на кромке одного листа откладывают припуск шириной <em>a</em> (обычно 4–5 мм), а на кромке второго — двойной припуск <em>2a</em> (8–10 мм).",
+        svg: `<svg viewBox="0 0 680 150" width="680" height="150">
+          <rect x="60" y="75" width="220" height="10" fill="#2563eb" rx="2"/>
+          <line x1="230" y1="62" x2="230" y2="98" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="255" y="55" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">припуск a</text>
+          <rect x="380" y="75" width="240" height="10" fill="#d97706" rx="2"/>
+          <line x1="460" y1="62" x2="460" y2="98" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <text x="420" y="55" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">припуск 2a</text>
+          <text x="170" y="118" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Лист 1 (вид с торца)</text>
+          <text x="500" y="118" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Лист 2 (вид с торца)</text>
+        </svg>`
+      },
+      {
+        desc: "<strong>Шаг 2. Отгиб кромок под 90&deg;:</strong> на оправке или краю верстака киянкой отгибают размеченные кромки обоих листов под прямым углом в противоположные стороны.",
+        svg: `<svg viewBox="0 0 680 150" width="680" height="150">
+          <path d="M 80 95 L 250 95 L 250 55" fill="none" stroke="#2563eb" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M 410 130 L 410 75 L 590 75" fill="none" stroke="#d97706" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="175" y="128" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Отгиб вверх на величину a</text>
+          <text x="500" y="112" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Отгиб вниз на величину 2a</text>
+        </svg>`
+      },
+      {
+        desc: "<strong>Шаг 3. Зацепление кромок:</strong> заготовки сдвигают навстречу друг другу так, чтобы отогнутые кромки вошли в зацепление, и подгибают длинную кромку.",
+        svg: `<svg viewBox="0 0 680 150" width="680" height="150">
+          <path d="M 110 85 L 355 85 L 355 55 L 315 55" fill="none" stroke="#2563eb" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M 570 72 L 325 72 L 325 102 L 368 102" fill="none" stroke="#d97706" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="340" y="135" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="bold">Кромки зацеплены в замок перед простукиванием</text>
+        </svg>`
+      },
+      {
+        desc: "<strong>Шаг 4. Уплотнение фальца киянкой:</strong> шов плотно осаживают ударами деревянной киянки на металлической плите до получения ровного и прочного замка.",
+        svg: `<svg viewBox="0 0 680 150" width="680" height="150">
+          <rect x="295" y="12" width="90" height="28" rx="4" fill="#b45309"/>
+          <rect x="334" y="40" width="12" height="18" fill="#78350f"/>
+          <path d="M 110 86 L 365 86 L 365 70 L 315 70" fill="none" stroke="#2563eb" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M 570 78 L 315 78 L 315 94 L 365 94" fill="none" stroke="#d97706" stroke-width="8" stroke-linejoin="round"/>
+          <text x="340" y="132" text-anchor="middle" fill="#15803d" font-size="14" font-weight="bold">Готовый плотный одинарный фальцевый шов</text>
+        </svg>`
+      }
+    ];
+
+    function setFalzStep(idx, btnEl) {
+      document.querySelectorAll('#falzButtons .step-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('falzSvgContainer').innerHTML = falzSteps[idx].svg;
+      document.getElementById('falzStepDesc').innerHTML = falzSteps[idx].desc;
+    }
+
+    // Practice 1: Sorting
+    const sortItemsData = [
+      { id: 0, text: "Крепление крышки прибора винтами", type: "raz" },
+      { id: 1, text: "Фальцевый шов водосточной трубы", type: "neraz" },
+      { id: 2, text: "Заклёпочный шов ручки металлического ковша", type: "neraz" },
+      { id: 3, text: "Сборка деталей металлического конструктора болтами и гайками", type: "raz" },
+      { id: 4, text: "Соединение медных проводников пайкой", type: "neraz" },
+      { id: 5, text: "Крепление съёмного кронштейна на шпильке с гайкой", type: "raz" }
+    ];
+    const userSortAnswers = {};
+
+    function renderSortTask() {
+      const container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(item => `
+        <div class="sort-item">
+          <div class="sort-item-text">${item.text}</div>
+          <div class="sort-btns">
+            <button class="choice-pill" id="sort-${item.id}-raz" onclick="pickSort(${item.id}, 'raz')">Разъёмное</button>
+            <button class="choice-pill" id="sort-${item.id}-neraz" onclick="pickSort(${item.id}, 'neraz')">Неразъёмное</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      document.getElementById(`sort-${id}-raz`).classList.toggle('picked', val === 'raz');
+      document.getElementById(`sort-${id}-neraz`).classList.toggle('picked', val === 'neraz');
+    }
+
+    let practiceSolved = [false, false, false];
+
+    function checkSortTask() {
+      const fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите тип соединения для всех 6 примеров перед проверкой.";
+        return;
+      }
+      let correct = 0;
+      sortItemsData.forEach(item => {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 примеров распределены верно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = `Верно определено ${correct} из 6. Помните: винты, болты и гайки можно открутить (разъёмные), а фальц, клёпка и пайка не разбираются без повреждения.`;
+      }
+    }
+
+    // Practice 2: Sequence
+    const seqStepsCorrect = [
+      "1. Разметить центры отверстий и накернить их",
+      "2. Просверлить отверстия под заклёпку и снять заусенцы",
+      "3. Вставить заклёпку в отверстие и упереть закладную головку в поддержку",
+      "4. Осадить склёпываемые листы с помощью натяжки",
+      "5. Расклепать стержень молотком и оформить головку обжимкой"
+    ];
+    const seqShuffled = [
+      seqStepsCorrect[2],
+      seqStepsCorrect[0],
+      seqStepsCorrect[4],
+      seqStepsCorrect[1],
+      seqStepsCorrect[3]
+    ];
+    let selectedSeq = [];
+
+    function renderSeqTask() {
+      const pool = document.getElementById('seqPool');
+      pool.innerHTML = seqShuffled.map((text, idx) => {
+        const cleanText = text.replace(/^\d+\.\s*/, '');
+        const already = selectedSeq.includes(text);
+        return `<button class="seq-btn" ${already ? 'disabled' : ''} onclick="chooseSeqStep(${idx})">${cleanText}</button>`;
+      }).join('');
+
+      const res = document.getElementById('seqResult');
+      if (selectedSeq.length === 0) {
+        res.innerHTML = '<p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного шага. Нажмите на первую операцию выше.</p>';
+      } else {
+        res.innerHTML = selectedSeq.map((text, i) => {
+          const cleanText = text.replace(/^\d+\.\s*/, '');
+          return `<div class="seq-selected-item">Шаг ${i + 1}: ${cleanText}</div>`;
+        }).join('');
+      }
+    }
+
+    function chooseSeqStep(shuffledIdx) {
+      const item = seqShuffled[shuffledIdx];
+      if (!selectedSeq.includes(item)) {
+        selectedSeq.push(item);
+        renderSeqTask();
+      }
+    }
+
+    function resetSeqTask() {
+      selectedSeq = [];
+      document.getElementById('seqFeedback').className = "feedback-box";
+      renderSeqTask();
+    }
+
+    function checkSeqTask() {
+      const fb = document.getElementById('seqFeedback');
+      if (selectedSeq.length < seqStepsCorrect.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите все 5 операций по порядку.";
+        return;
+      }
+      const isOk = selectedSeq.every((val, i) => val === seqStepsCorrect[i]);
+      if (isOk) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! Технологическая последовательность клёпки собрана абсолютно верно.";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Порядок пока неточный. Начните с разметки и кернения, затем сверление, установка на поддержку, осаживание натяжкой и формирование головки обжимкой.";
+      }
+    }
+
+    // Practice 3: Calculator
+    function checkCalcTask() {
+      const d = document.getElementById('calcDrill').value;
+      const h = document.getElementById('calcStickout').value;
+      const l = document.getElementById('calcLength').value;
+      const fb = document.getElementById('calcFeedback');
+
+      if (!d || !h || !l) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите значения во всех трёх полях расчёта.";
+        return;
+      }
+
+      if (d === "4.2" && h === "6" && l === "9") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Верно! Сверло 4,2 мм (4 + 0,2 мм), выступающая часть h = 1,5 × 4 = 6 мм, длина стержня L = 1,5 + 1,5 + 6 = 9 мм.";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибка в расчёте. Проверьте по формулам: d_св = 4 + 0,2 = 4,2 мм; h = 1,5 × 4 = 6 мм; L = 1,5 + 1,5 + 6 = 9 мм.";
+      }
+    }
+
+    // Quiz data
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Какое из перечисленных соединений относится к разъёмным?",
+        options: [
+          "Фальцевый шов",
+          "Болтовое соединение",
+          "Заклёпочное соединение",
+          "Соединение пайкой"
+        ],
+        answer: 1,
+        explain: "Болтовое соединение можно многократно разбирать и собирать без повреждения деталей."
+      },
+      {
+        type: "single",
+        q: "2. Как называется неразъёмное соединение кромок тонколистового металла путём их загибания и плотного обжатия?",
+        options: [
+          "Кернение",
+          "Фальцевое соединение (фальц)",
+          "Зенкование",
+          "Волочение"
+        ],
+        answer: 1,
+        explain: "Фальцевый шов образуется путём отгиба и плотного обжатия кромок тонколистового металла."
+      },
+      {
+        type: "single",
+        q: "3. Какой специальный инструмент используют для придания замыкающей головке заклёпки полукруглой формы?",
+        options: [
+          "Натяжка",
+          "Поддержка",
+          "Обжимка",
+          "Круглогубцы"
+        ],
+        answer: 2,
+        explain: "Обжимка имеет полусферическое углубление и формирует полукруглую замыкающую головку."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА обязательных правила техники безопасности при сборке изделий из тонколистового металла:",
+        options: [
+          "Работать в защитных перчатках, чтобы не порезаться об острые кромки",
+          "Проверять гладкость просверленного отверстия пальцем",
+          "Надевать защитные очки при сверлении и расклёпывании",
+          "Использовать молоток со слабо насаженным бойком для мягкого удара"
+        ],
+        answers: [0, 2],
+        explain: "Обязательно работать в перчатках (защита от острых кромок) и в защитных очках."
+      },
+      {
+        type: "single",
+        q: "5. Почему при отгибании кромок тонколистового металла для фальцевого шва применяют киянку, а не слесарный молоток?",
+        options: [
+          "Киянка тяжелее стального молотка",
+          "Деревянная или резиновая киянка не оставляет вмятин и не рвёт тонкий металл",
+          "Молотком запрещено работать в мастерской",
+          "Киянка нагревает металл при ударе"
+        ],
+        answer: 1,
+        explain: "Мягкий боёк киянки аккуратно деформирует тонкий лист без вмятин и надрывов."
+      },
+      {
+        type: "number",
+        q: "6. Диаметр стержня заклёпки равен 3 мм. Каким должен быть диаметр сверла (в мм), если его берут на 0,1 мм больше диаметра заклёпки? (Введите число, например 3.1)",
+        validAnswers: ["3.1", "3,1", "3.2", "3,2"],
+        explain: "Диаметр сверла должен быть на 0,1–0,2 мм больше диаметра заклёпки: 3 + 0,1 = 3,1 мм (допустимо 3,2 мм)."
+      },
+      {
+        type: "single",
+        q: "7. Какой способ чаще всего применяют для подвижного соединения звеньев цепочки из проволоки?",
+        options: [
+          "Соединение петельками (крючками)",
+          "Двойной фальцевый шов",
+          "Клёпка впотай",
+          "Соединение шпилькой"
+        ],
+        answer: 0,
+        explain: "Концы отрезков проволоки загибают круглогубцами в петли, получая подвижные звенья."
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, idx) => {
+        let inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="checkbox" name="q_${idx}" value="${oIdx}">
+              <span>${opt}</span>
+            </label>
+          `).join('');
+        } else if (item.type === "number") {
+          inputsHtml = `<input type="text" id="q_num_${idx}" class="text-input" placeholder="Введите число (например: 3.1)">`;
+        }
+        return `
+          <div class="quiz-question" id="q_block_${idx}">
+            <h4>${item.q}</h4>
+            ${inputsHtml}
+            <div class="q-explain" id="q_exp_${idx}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+
+      quizData.forEach((item, idx) => {
+        const expEl = document.getElementById(`q_exp_${idx}`);
+        let isCorrect = false;
+
+        if (item.type === "single") {
+          const checked = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          const checkedNodes = Array.from(document.querySelectorAll(`input[name="q_${idx}"]:checked`));
+          const vals = checkedNodes.map(n => Number(n.value)).sort((a, b) => a - b);
+          const expected = [...item.answers].sort((a, b) => a - b);
+          if (vals.length === expected.length && vals.every((v, i) => v === expected[i])) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          const raw = (document.getElementById(`q_num_${idx}`).value || "").trim().toLowerCase();
+          if (item.validAnswers.includes(raw)) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      const total = quizData.length;
+      const pct = Math.round((score / total) * 100);
+      let gradeText = "";
+      let gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      const sName = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim() || "6 класс";
+      const practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = `${practiceCount} из 3 тренажёров выполнено`;
+      document.getElementById('resScoreText').textContent = `${score} из ${total} баллов (${pct}%)`;
+
+      const badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      const resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('.mm-node'));
+    setFalzStep(0, document.querySelector('#falzButtons .step-chip'));
+    renderSortTask();
+    renderSeqTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
